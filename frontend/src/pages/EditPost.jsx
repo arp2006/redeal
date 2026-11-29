@@ -188,9 +188,9 @@ function EditPost() {
   if (pageLoading) return <p>Loading…</p>;
   if (!post) return null;
   return (
-    <div className="flex flex-1 justify-center py-5">
+    <div className="flex flex-1 justify-center">
       <div className="layout-content-container flex flex-col max-w-[960px] flex-1">
-        <main className="p-4 sm:p-10">
+        <div className="px-4 pb-4 sm:px-10 sm:pb-10">
           <form onSubmit={handleSubmit} className="space-y-8">
             <div className="flex flex-wrap justify-between gap-3 mb-8">
               <div className="flex min-w-72 flex-col gap-3">
@@ -343,7 +343,7 @@ function EditPost() {
               </div>
             </div>
           </form>
-        </main>
+        </div>
       </div>
       {showDeleteModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">

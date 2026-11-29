@@ -52,7 +52,7 @@ function Profile() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-6xl py-2">
+    <div className="mx-auto w-full max-w-6xl">
       {/* Header */}
       <div className="flex flex-col mb-8">
         <div className="flex w-full flex-col gap-6 md:flex-row md:justify-between md:items-center">
