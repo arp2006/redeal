@@ -15,6 +15,10 @@ function Sidebar() {
     setFilters({ ...filters, location: e.target.value });
   };
 
+  const handleChange = (e) => {
+    setFilters({ ...filters, [e.target.name]: e.target.value });
+  };
+
   const handleCategoryChange = (e) => {
     const { id, checked } = e.target;
     setFilters((prev) => {
