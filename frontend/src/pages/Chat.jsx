@@ -49,9 +49,9 @@ export default function ChatLayout() {
   }, [showChat]);
 
   return (
-    <div className="mx-auto h-[calc(100vh-10rem)] min-h-[520px] w-full max-w-6xl overflow-hidden rounded-xl border border-slate-200 bg-white text-slate-900 shadow-sm">
+    <div className="mx-auto h-[calc(100vh-10rem)] min-h-[520px] w-full max-w-6xl overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm">
       <div className="flex h-full">
-        <aside className={`${showChat ? "hidden md:flex" : "flex"} w-full md:w-[350px] lg:w-[400px] flex-col border-r border-slate-200 bg-white`}>
+        <aside className={`${showChat ? "hidden md:flex" : "flex"} w-full md:w-[350px] lg:w-[400px] flex-col border-r border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900`}>
           <ConversationList
             activeId={activeChatId}
             setConversations={setConversations}
@@ -66,7 +66,7 @@ export default function ChatLayout() {
           />
         </aside>
 
-        <section className={`${showChat ? "flex" : "hidden"} flex-1 flex-col bg-white`}>
+        <section className={`${showChat ? "flex" : "hidden"} flex-1 flex-col bg-white dark:bg-slate-900`}>
           {activeChatId && (
             <ChatDetails
               onMessageUpdate={updateConversationPreview}

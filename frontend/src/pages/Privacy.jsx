@@ -2,8 +2,8 @@ import React from "react";
 
 function Privacy() {
   return (
-    <article className="mx-auto w-full max-w-3xl rounded-xl border border-slate-200 bg-white p-6 text-slate-700 shadow-sm sm:p-8">
-      <h1 className="mb-4 text-3xl font-bold text-slate-900">Privacy Policy</h1>
+    <article className="mx-auto w-full max-w-3xl rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-6 text-slate-700 dark:text-slate-300 shadow-sm sm:p-8">
+      <h1 className="mb-4 text-3xl font-bold text-slate-900 dark:text-slate-100">Privacy Policy</h1>
       <p className="mb-3">
         ReDeal values your privacy. This policy outlines how we collect, use, and protect your personal information.
       </p>

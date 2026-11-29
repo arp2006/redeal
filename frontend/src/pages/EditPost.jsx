@@ -200,10 +200,10 @@ function EditPost() {
           <form onSubmit={handleSubmit} className="space-y-8">
             <div className="flex flex-wrap justify-between gap-3 mb-8">
               <div className="flex min-w-72 flex-col gap-3">
-                <p className="text-[#0d171b] text-4xl font-black leading-tight tracking-[-0.033em]">
+                <p className="text-[#0d171b] dark:text-slate-100 text-4xl font-black leading-tight tracking-[-0.033em]">
                   Edit Your Sales Post
                 </p>
-                <p className="text-[#4c809a] text-base font-normal leading-normal">
+                <p className="text-[#4c809a] dark:text-slate-400 text-base font-normal leading-normal">
                   Edit the details of your item for sale.
                 </p>
               </div>
@@ -215,7 +215,7 @@ function EditPost() {
                 <label className="flex flex-col">
                   <p className="text-base font-medium pb-2">Product Title</p>
                   <input
-                    className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0d171b] focus:outline-0 focus:ring-0 border border-[#cfdfe7] bg-slate-50 focus:border-[#4385a5] h-14 placeholder:text-[#4c809a] p-[15px] text-base font-normal leading-normal"
+                    className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0d171b] dark:text-slate-100 focus:outline-0 focus:ring-0 border border-[#cfdfe7] dark:border-slate-600 bg-slate-50 dark:bg-slate-700 placeholder:text-[#4c809a] dark:placeholder:text-slate-500 focus:border-[#4385a5] h-14 placeholder:text-[#4c809a] p-[15px] text-base font-normal leading-normal"
                     name="title"
                     value={post.title}
                     onChange={handleChange}
@@ -225,7 +225,7 @@ function EditPost() {
                 <label className="flex flex-col">
                   <p className="text-base font-medium pb-2">Description</p>
                   <textarea
-                    className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0d171b] focus:outline-0 focus:ring-0 border border-[#cfdfe7] bg-slate-50 focus:border-[#4385a5] min-h-36 placeholder:text-[#4c809a] p-[15px] text-base font-normal leading-normal"
+                    className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0d171b] dark:text-slate-100 focus:outline-0 focus:ring-0 border border-[#cfdfe7] dark:border-slate-600 bg-slate-50 dark:bg-slate-700 placeholder:text-[#4c809a] dark:placeholder:text-slate-500 focus:border-[#4385a5] min-h-36 placeholder:text-[#4c809a] p-[15px] text-base font-normal leading-normal"
                     placeholder="Describe the item's condition, features, and any flaws..."
                     name="description"
                     value={post.description}
@@ -272,7 +272,7 @@ function EditPost() {
                 <div className="relative">
                   <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-[#4c809a]">₹</span>
                   <input
-                    className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0d171b] focus:outline-0 focus:ring-0 border border-[#cfdfe7] bg-slate-50 focus:border-[#4385a5] h-14 placeholder:text-[#4c809a] pl-8 p-[15px] text-base font-normal leading-normal"
+                    className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0d171b] dark:text-slate-100 focus:outline-0 focus:ring-0 border border-[#cfdfe7] dark:border-slate-600 bg-slate-50 dark:bg-slate-700 placeholder:text-[#4c809a] dark:placeholder:text-slate-500 focus:border-[#4385a5] h-14 placeholder:text-[#4c809a] pl-8 p-[15px] text-base font-normal leading-normal"
                     placeholder="0.00"
                     value={post.price}
                     onChange={handleChange}
@@ -284,7 +284,7 @@ function EditPost() {
               <label className="flex flex-col">
                 <p className="text-base font-medium pb-2">Category</p>
                 <select
-                  className="form-select appearance-none flex w-full min-w-0 flex-1 overflow-hidden rounded-lg text-[#0d171b] focus:outline-0 focus:ring-0 border border-[#cfdfe7] bg-slate-50 focus:border-[#4385a5] h-14 p-[15px] text-base font-normal leading-normal pr-10"
+                  className="form-select appearance-none flex w-full min-w-0 flex-1 overflow-hidden rounded-lg text-[#0d171b] dark:text-slate-100 focus:outline-0 focus:ring-0 border border-[#cfdfe7] dark:border-slate-600 bg-slate-50 dark:bg-slate-700 placeholder:text-[#4c809a] dark:placeholder:text-slate-500 focus:border-[#4385a5] h-14 p-[15px] text-base font-normal leading-normal pr-10"
                   name="category_id"
                   value={post.category_id}
                   onChange={handleChange}
@@ -299,7 +299,7 @@ function EditPost() {
               <label className="flex flex-col">
                 <p className="text-base font-medium pb-2">Location</p>
                 <input
-                  className="form-select appearance-none flex w-full min-w-0 flex-1 overflow-hidden rounded-lg text-[#0d171b] focus:outline-0 focus:ring-0 border border-[#cfdfe7] bg-slate-50 focus:border-[#4385a5] h-14 p-[15px] text-base font-normal leading-normal pr-10"
+                  className="form-select appearance-none flex w-full min-w-0 flex-1 overflow-hidden rounded-lg text-[#0d171b] dark:text-slate-100 focus:outline-0 focus:ring-0 border border-[#cfdfe7] dark:border-slate-600 bg-slate-50 dark:bg-slate-700 placeholder:text-[#4c809a] dark:placeholder:text-slate-500 focus:border-[#4385a5] h-14 p-[15px] text-base font-normal leading-normal pr-10"
                   name="location"
                   value={post.location}
                   onChange={handleChange}
@@ -353,16 +353,16 @@ function EditPost() {
       </div>
       {showDeleteModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
-          <div className="bg-white p-6 rounded-lg shadow-lg w-[350px]">
-            <h3 className="text-lg font-bold text-[#0d171b]">Enter Account Password</h3>
-            <p className="text-sm text-slate-600 mt-2">
+          <div className="bg-white dark:bg-slate-800 p-6 rounded-lg shadow-lg w-[350px]">
+            <h3 className="text-lg font-bold text-[#0d171b] dark:text-slate-100">Enter Account Password</h3>
+            <p className="text-sm text-slate-600 dark:text-slate-400 mt-2">
               Are you sure you want to delete this post? This action cannot be undone.
             </p>
-            <p className="text-sm text-slate-600 mt-2 font-extrabold">
+            <p className="text-sm text-slate-600 dark:text-slate-400 mt-2 font-extrabold">
               User: {post.name}
             </p>
             <input
-              className="form-input w-full my-4 rounded-lg bg-slate-50 p-3"
+              className="form-input w-full my-4 rounded-lg bg-slate-50 dark:bg-slate-700 dark:text-slate-100 p-3"
               placeholder="Password"
               type="password"
               value={deletePassword}

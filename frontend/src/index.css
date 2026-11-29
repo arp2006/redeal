@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-brand: #3498db;
   --color-brand-dark: #0a6bab;
@@ -13,5 +15,14 @@
   button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
     outline: 2px solid #3498db;
     outline-offset: 2px;
+  }
+
+  /* ── Dark mode ─────────────────────────────────────────────────── */
+  html.dark {
+    background: #0f172a;
+    color-scheme: dark;
+  }
+  html.dark body {
+    color: #e2e8f0;
   }
 }

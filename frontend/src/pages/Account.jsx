@@ -53,7 +53,7 @@ function Account() {
       <div className="pt-0">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
           {posts.length === 0 ? (
-            <p className="col-span-full rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-500">No active posts yet.</p>
+            <p className="col-span-full rounded-xl border border-dashed border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 p-8 text-center text-slate-500 dark:text-slate-400">No active posts yet.</p>
           ) : (
             posts.map(post => (
               <Item
@@ -75,7 +75,7 @@ function Account() {
       </p>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
           {oldPosts.length === 0 ? (
-            <p className="col-span-full rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-500">No archived posts yet.</p>
+            <p className="col-span-full rounded-xl border border-dashed border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 p-8 text-center text-slate-500 dark:text-slate-400">No archived posts yet.</p>
           ) : (
             oldPosts.map(post => (
               <ArchivedItem

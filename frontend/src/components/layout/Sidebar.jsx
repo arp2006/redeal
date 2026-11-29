@@ -65,17 +65,17 @@ function Sidebar() {
 
   return (
     <aside className="hidden w-64 shrink-0 lg:block">
-      <div className="sticky top-24 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h3 className="text-lg font-bold text-[#0d171b] mb-4">Filters</h3>
+      <div className="sticky top-24 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-5 shadow-sm">
+        <h3 className="text-lg font-bold text-[#0d171b] dark:text-slate-100 mb-4">Filters</h3>
         <div className="space-y-6">
           <div>
-            <label className="block text-sm font-bold text-[#0d171b]" htmlFor="location">
+            <label className="block text-sm font-bold text-[#0d171b] dark:text-slate-200" htmlFor="location">
               Location
             </label>
             <select
-              className="mt-1 block w-full h-10 px-3 text-sm border border-slate-300 rounded-md 
+              className="mt-1 block w-full h-10 px-3 text-sm border border-slate-300 dark:border-slate-600 rounded-md 
               focus:outline-none focus:ring-0 focus:ring-blue-500 focus:border-[#3498DB]
-              bg-white"
+              bg-white dark:bg-slate-700 dark:text-slate-100"
               id="location"
               name="location"
               onChange={handleLocationChange}
@@ -89,13 +89,13 @@ function Sidebar() {
             </select>
           </div>
           <div>
-            <h4 className="text-sm font-medium text-[#0d171b]">Category</h4>
+            <h4 className="text-sm font-medium text-[#0d171b] dark:text-slate-200">Category</h4>
             <div className="mt-2 space-y-2">
               {categories.map((cat) => (
                 <div
                   key={cat.id}
                   className="flex items-center gap-2 px-2 py-1 rounded-md
-                   hover:bg-slate-50 transition"
+                   hover:bg-slate-50 dark:hover:bg-slate-700 transition"
                 >
                   <input
                     id={cat.id}
@@ -108,7 +108,7 @@ function Sidebar() {
 
                   <label
                     htmlFor={cat.id}
-                    className="text-sm text-[#4c809a] cursor-pointer select-none"
+                    className="text-sm text-[#4c809a] dark:text-slate-400 cursor-pointer select-none"
                   >
                     {cat.label}
                   </label>
@@ -118,11 +118,11 @@ function Sidebar() {
           </div>
 
           <div>
-            <h4 className="text-sm font-medium text-[#0d171b]">Price Range</h4>
+            <h4 className="text-sm font-medium text-[#0d171b] dark:text-slate-200">Price Range</h4>
             <div className="mt-2 grid grid-cols-2 gap-2">
               <input
-                className="h-10 px-3 border border-slate-300 rounded-md text-sm
-               focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="h-10 px-3 border border-slate-300 dark:border-slate-600 rounded-md text-sm
+               focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-slate-700 dark:text-slate-100"
                 placeholder="Min"
                 name="priceL"
                 type="number"
@@ -131,8 +131,8 @@ function Sidebar() {
                 onChange={handleChange}
               />
               <input
-                className="h-10 px-3 border border-slate-300 rounded-md text-sm
-               focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="h-10 px-3 border border-slate-300 dark:border-slate-600 rounded-md text-sm
+               focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-slate-700 dark:text-slate-100"
                 placeholder="Max"
                 name="priceU"
                 type="number"
@@ -151,7 +151,7 @@ function Sidebar() {
               <span className="truncate">Apply</span>
             </button>
             <button
-              className="flex-1 h-9 rounded-md bg-slate-100 text-slate-700 cursor-pointer text-sm font-medium hover:bg-slate-200 transition"
+              className="flex-1 h-9 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer text-sm font-medium hover:bg-slate-200 dark:hover:bg-slate-600 transition"
               onClick={clearFilters}
             >
               <span className="truncate">Clear</span>
@@ -159,12 +159,6 @@ function Sidebar() {
           </div>
         </div>
       </div>
-      {/* <button
-        className="flex-1 flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#e7eff3] text-[#0d171b] text-sm font-bold leading-normal tracking-[0.015em]"
-        onClick={loag}
-      >
-        <span className="truncate">test</span>
-      </button> */}
     </aside>
   );
 }

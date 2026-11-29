@@ -40,7 +40,7 @@ function Home() {
     <div className="min-w-0 flex-1">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
         {posts.length === 0 ? (
-          <p className="col-span-full rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-500">No posts available.</p>
+          <p className="col-span-full rounded-xl border border-dashed border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 p-8 text-center text-slate-500 dark:text-slate-400">No posts available.</p>
         ) : (
           posts.map(post => (
             <Item

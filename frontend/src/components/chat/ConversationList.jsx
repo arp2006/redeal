@@ -36,22 +36,22 @@ export default function ConversationList({ onSelect, activeId, conversations, se
 
   return (
     <div className="flex flex-col h-full">
-      <div className="p-4 border-b border-slate-100">
-        <h1 className="text-xl font-bold mb-4">Messages</h1>
+      <div className="p-4 border-b border-slate-100 dark:border-slate-700">
+        <h1 className="text-xl font-bold mb-4 dark:text-slate-100">Messages</h1>
 
         <input
-          className="w-full h-10 rounded-lg bg-slate-100 px-3 text-sm outline-none"
+          className="w-full h-10 rounded-lg bg-slate-100 dark:bg-slate-700 dark:text-slate-100 dark:placeholder:text-slate-400 px-3 text-sm outline-none"
           placeholder="Search conversations..."
         />
 
         <div className="flex px-4 py-3">
-          <div className="flex h-10 flex-1 items-center justify-center rounded-lg bg-[#e7eff3] p-1">
+          <div className="flex h-10 flex-1 items-center justify-center rounded-lg bg-[#e7eff3] dark:bg-slate-700 p-1">
             {["buying", "selling"].map(type => (
               <label
                 key={type}
                 className="flex cursor-pointer h-full grow items-center justify-center rounded-lg px-2
-                has-[:checked]:bg-slate-50 has-[:checked]:shadow-[0_0_4px_rgba(0,0,0,0.1)]
-                has-[:checked]:text-[#0d171b] text-[#4c809a] text-sm font-medium"
+                has-[:checked]:bg-slate-50 dark:has-[:checked]:bg-slate-600 has-[:checked]:shadow-[0_0_4px_rgba(0,0,0,0.1)]
+                has-[:checked]:text-[#0d171b] dark:has-[:checked]:text-slate-100 text-[#4c809a] dark:text-slate-400 text-sm font-medium"
               >
                 <span className="truncate">
                   {type === "buying" ? "Buying" : "Selling"}
