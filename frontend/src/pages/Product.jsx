@@ -11,8 +11,6 @@ function Product() {
   const [error, setError] = useState('');
   const { user, loading } = useContext(AuthContext);
   
-  setError('');
-
   const handleStartChat = async () => {
     if (!user) {
       navigate("/login");
