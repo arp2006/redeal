@@ -11,22 +11,6 @@ function Product() {
   const [error, setError] = useState('');
   const { user, loading } = useContext(AuthContext);
 
-  const getInfo = async () => {
-    try {
-      const response = await fetch(`${API}/api/items/${id}?summary=false`, {
-        method: "GET",
-        headers: { 'Content-Type': 'application/json' },
-      });
-      if (!response.ok) throw new Error('Failed to fetch post');
-      const postData = await response.json();
-      setPost(postData);
-    }
-    catch (err) {
-      console.error(err);
-      setError("Unable to load this listing.");
-    }
-  }
-
   const handleStartChat = async () => {
     if (!user) {
       navigate("/login");

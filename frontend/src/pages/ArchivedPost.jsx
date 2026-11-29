@@ -8,6 +8,7 @@ import { API } from "../config/api";
 function ArchivedPost() {
   const { id } = useParams();
   const [post, setPost] = useState({});
+  const [error, setError] = useState('');
   const { loading } = useContext(AuthContext);
 
   useEffect(() => {
