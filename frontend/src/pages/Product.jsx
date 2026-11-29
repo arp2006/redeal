@@ -48,6 +48,7 @@ function Product() {
 
     } catch (err) {
       console.error(err);
+      setError('Failed to start conversation. Please try again.');
     }
   };
 
@@ -66,6 +67,7 @@ function Product() {
       }
       catch (err) {
         console.error(err);
+        setError('Failed to load product. Please try again.');
       }
     };
 
