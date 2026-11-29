@@ -1,18 +1,26 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
+import { AuthContext } from "../AuthContext";
 
 function Success() {
   const navigate = useNavigate();
+  const { user } = useContext(AuthContext);
   const [countdown, setCountdown] = useState(5);
 
   useEffect(() => {
     if (countdown > 0) {
-      const id = setTimeout(() => setCountdown(countdown - 1), 1000);
-      return () => clearTimeout(id);
+      const timer = setTimeout(() => setCountdown(countdown - 1), 1000);
+      return () => clearTimeout(timer);
     } else {
       navigate("/");
     }
   }, [countdown, navigate]);
+
+  useEffect(() => {
+    if (!user) {
+      navigate("/login");
+    }
+  }, [user, navigate]);
 
   return (
     <div className="mx-auto flex w-full max-w-md flex-1 items-center py-6 sm:py-10">

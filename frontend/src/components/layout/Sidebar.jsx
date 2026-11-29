@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
 function Sidebar() {
-  // const navigate = useNavigate();
   const [filters, setFilters] = useState({
     location: '',
     categories: [],
@@ -14,10 +13,6 @@ function Sidebar() {
 
   const handleLocationChange = (e) => {
     setFilters({ ...filters, location: e.target.value });
-  };
-
-  const handleChange = (e) => {
-    setFilters({ ...filters, [e.target.name]: e.target.value });
   };
 
   const handleCategoryChange = (e) => {

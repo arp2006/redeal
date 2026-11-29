@@ -1,5 +1,3 @@
-import React, { useState } from "react";
-
 function Contact() {
   return (
     <article className="mx-auto w-full max-w-3xl rounded-xl border border-slate-200 bg-white p-6 text-slate-700 shadow-sm sm:p-8">
