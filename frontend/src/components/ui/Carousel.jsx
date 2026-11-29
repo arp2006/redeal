@@ -11,11 +11,11 @@ export default function Carousel({ images = [] }) {
     setCurr((curr) => (curr === images.length - 1 ? 0 : curr + 1));
 
   if (!hasImages) {
-    return <div className="flex aspect-[4/3] items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-100 text-sm text-slate-500">No images available</div>;
+    return <div className="flex aspect-[4/3] items-center justify-center rounded-xl border border-dashed border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 text-sm text-slate-500 dark:text-slate-400">No images available</div>;
   }
 
   return (
-    <div className="relative aspect-[4/3] max-h-[560px] overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
+    <div className="relative aspect-[4/3] max-h-[560px] overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800">
       <div
         className="flex transition-transform ease-out duration-500"
         style={{ transform: `translateX(-${curr * 100}%)` }}

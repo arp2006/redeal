@@ -79,7 +79,7 @@ function Product() {
           Home
         </a>
         <span className="text-[#4c809a] text-sm font-medium leading-normal">/</span>
-        <span className="text-[#0d171b] text-sm font-medium leading-normal">
+        <span className="text-[#0d171b] dark:text-slate-100 text-sm font-medium leading-normal">
           {post.title}
         </span>
       </div>
@@ -90,25 +90,22 @@ function Product() {
           <Carousel images={post.images || []} />
 
           <div className="mt-8">
-            <h1 className="text-[#0d171b] tracking-light text-[32px] font-bold leading-tight">
+            <h1 className="text-[#0d171b] dark:text-slate-100 tracking-light text-[32px] font-bold leading-tight">
               {post.title}
             </h1>
             <div className="mt-2 flex items-center gap-4">
-              {/* <span className="inline-block bg-green-100 text-green-800 text-sm font-medium px-3 py-1 rounded-full">
-                Used - Good Condition
-              </span> */}
-              <div className="flex items-center gap-2 text-slate-500">
+              <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400">
                 <span className="material-symbols-outlined text-base">location_on</span>
                 <span className="text-sm font-medium">
                   {post.location}
                 </span>
               </div>
             </div>
-            <p className="mt-6 whitespace-pre-wrap break-words text-[#374151]">
+            <p className="mt-6 whitespace-pre-wrap break-words text-[#374151] dark:text-slate-300">
               {post.description}
             </p>
             <div className="mt-6 flex items-center gap-4">
-              <button className="flex items-center gap-2 text-slate-600 hover:text-[#0d171b] text-sm font-medium">
+              <button className="flex items-center gap-2 text-slate-600 dark:text-slate-400 hover:text-[#0d171b] dark:hover:text-slate-100 text-sm font-medium">
                 <span className="material-symbols-outlined text-lg">flag</span> Report Item
               </button>
             </div>
@@ -117,8 +114,8 @@ function Product() {
 
         {/* Sidebar or related content on right */}
         <div className="space-y-6 lg:col-span-1">
-          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 className="text-3xl font-bold leading-tight text-[#0d171b]">₹{post.price}</h2>
+          <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-6 shadow-sm">
+            <h2 className="text-3xl font-bold leading-tight text-[#0d171b] dark:text-slate-100">₹{post.price}</h2>
             <div className="mt-4 flex flex-col gap-3">
               <button
                 onClick={handleStartChat} 
@@ -127,22 +124,18 @@ function Product() {
                 <span className="material-symbols-outlined">chat_bubble</span>
                 <span className="truncate">Chat with Seller</span>
               </button>
-              {/* <button className="w-full flex items-center justify-center gap-2 min-w-[84px] max-w-[480px] cursor-pointer rounded-lg h-12 px-4 bg-slate-200 text-slate-900 text-base font-bold leading-normal tracking-[0.015em] hover:bg-slate-300 transition-colors">
-                <span className="material-symbols-outlined">favorite_border</span>
-                <span className="truncate">Add to Favorites</span>
-              </button> */}
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h3 className="text-[#0d171b] text-lg font-bold">Seller Information</h3>
+          <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-6 shadow-sm">
+            <h3 className="text-[#0d171b] dark:text-slate-100 text-lg font-bold">Seller Information</h3>
 
             <div className="mt-4 flex items-center justify-between">
-              <p className="font-bold text-[#0d171b]">{post.seller_name}</p>
+              <p className="font-bold text-[#0d171b] dark:text-slate-100">{post.seller_name}</p>
               {!user || post.seller_id !== user.id ? <></> : (
                 <button
                   onClick={() => navigate(`/edit/${post.id}`)}
-                  className="px-4 py-2  bg-[#13a4ec] cursor-pointer text-white rounded-md text-sm hover:bg-[#0b8acb]"
+                  className="px-4 py-2 bg-[#13a4ec] cursor-pointer text-white rounded-md text-sm hover:bg-[#0b8acb]"
                 >
                   Edit Post
                 </button>)}

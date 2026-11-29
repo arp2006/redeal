@@ -84,11 +84,11 @@ export default function ChatDetails({ onMessageUpdate, chatId, onBack, type, nam
 
   return (
     <>
-      <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 sticky top-0 bg-white z-10">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-700 sticky top-0 bg-white dark:bg-slate-900 z-10">
         <div className="flex items-center gap-3">
-          <button onClick={onBack} className="md:hidden text-slate-500">←</button>
+          <button onClick={onBack} className="md:hidden text-slate-500 dark:text-slate-400">←</button>
           <div className="min-w-0">
-            <p className="font-bold text-lg truncate">{name}</p>
+            <p className="font-bold text-lg truncate dark:text-slate-100">{name}</p>
             <p className="text-xs text-green-500 flex items-center gap-1">
               Online
             </p>
@@ -96,10 +96,10 @@ export default function ChatDetails({ onMessageUpdate, chatId, onBack, type, nam
         </div>
 
         {/* Product Info */}
-        <div className="flex items-center gap-3 bg-slate-50 px-3 py-2 rounded-lg border border-slate-200">
+        <div className="flex items-center gap-3 bg-slate-50 dark:bg-slate-800 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700">
           <div className="hidden lg:block">
-            <p className="text-xs font-bold truncate">{postInfo.title}</p>
-            <p className="text-[10px] text-slate-500">{postInfo.price}</p>
+            <p className="text-xs font-bold truncate dark:text-slate-100">{postInfo.title}</p>
+            <p className="text-[10px] text-slate-500 dark:text-slate-400">{postInfo.price}</p>
           </div>
           <button
             className="bg-[#3498DB] text-white text-[10px] h-[2rem] font-bold px-3 py-1 rounded-lg cursor-pointer hover:bg-[#0a6bab] transition"

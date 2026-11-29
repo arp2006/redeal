@@ -108,10 +108,10 @@ function Create() {
           <form onSubmit={handleSubmit} className="space-y-8">
             <div className="flex flex-wrap justify-between gap-3 mb-8">
               <div className="flex min-w-72 flex-col gap-3">
-                <p className="text-[#0d171b] text-4xl font-black leading-tight tracking-[-0.033em]">
+                <p className="text-[#0d171b] dark:text-slate-100 text-4xl font-black leading-tight tracking-[-0.033em]">
                   Create Your Sales Post
                 </p>
-                <p className="text-[#4c809a] text-base font-normal leading-normal">
+                <p className="text-[#4c809a] dark:text-slate-400 text-base font-normal leading-normal">
                   Fill in the details to list your item for sale.
                 </p>
               </div>
@@ -120,11 +120,11 @@ function Create() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="space-y-6">
                 <label className="flex flex-col min-w-40 flex-1">
-                  <p className="text-[#0d171b] text-base font-medium leading-normal pb-2">
+                  <p className="text-[#0d171b] dark:text-slate-200 text-base font-medium leading-normal pb-2">
                     Product Title
                   </p>
                   <input
-                    className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0d171b] focus:outline-0 focus:ring-0 border border-[#cfdfe7] bg-slate-50 focus:border-[#4385a5] h-14 placeholder:text-[#4c809a] p-[15px] text-base font-normal leading-normal"
+                    className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0d171b] dark:text-slate-100 focus:outline-0 focus:ring-0 border border-[#cfdfe7] dark:border-slate-600 bg-slate-50 dark:bg-slate-700 placeholder:text-[#4c809a] dark:placeholder:text-slate-500 focus:border-[#4385a5] h-14 placeholder:text-[#4c809a] p-[15px] text-base font-normal leading-normal"
                     placeholder="e.g., Vintage Leather Jacket"
                     value={form.title}
                     onChange={handleChange}
@@ -133,11 +133,11 @@ function Create() {
                 </label>
 
                 <label className="flex flex-col min-w-40 flex-1">
-                  <p className="text-[#0d171b] text-base font-medium leading-normal pb-2">
+                  <p className="text-[#0d171b] dark:text-slate-200 text-base font-medium leading-normal pb-2">
                     Description
                   </p>
                   <textarea
-                    className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0d171b] focus:outline-0 focus:ring-0 border border-[#cfdfe7] bg-slate-50 focus:border-[#4385a5] min-h-36 placeholder:text-[#4c809a] p-[15px] text-base font-normal leading-normal"
+                    className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0d171b] dark:text-slate-100 focus:outline-0 focus:ring-0 border border-[#cfdfe7] dark:border-slate-600 bg-slate-50 dark:bg-slate-700 placeholder:text-[#4c809a] dark:placeholder:text-slate-500 focus:border-[#4385a5] min-h-36 placeholder:text-[#4c809a] p-[15px] text-base font-normal leading-normal"
                     placeholder="Describe the item's condition, features, and any flaws..."
                     value={form.desc}
                     onChange={handleChange}
@@ -148,7 +148,7 @@ function Create() {
 
               <div className="flex flex-col space-y-6">
                 <label className="flex flex-col min-w-40 flex-1">
-                  <p className="text-[#0d171b] text-base font-medium leading-normal pb-2">
+                  <p className="text-[#0d171b] dark:text-slate-200 text-base font-medium leading-normal pb-2">
                     Upload Images
                   </p>
                   <div className="relative flex flex-col items-center justify-center w-full p-6 border-2 border-dashed border-[#cfdfe7] rounded-lg bg-slate-100/50 hover:bg-slate-100 transition-colors">
@@ -189,13 +189,13 @@ function Create() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-4 border-t border-[#e7eff3]">
               <label className="flex flex-col min-w-40 flex-1">
-                <p className="text-[#0d171b] text-base font-medium leading-normal pb-2">
+                <p className="text-[#0d171b] dark:text-slate-200 text-base font-medium leading-normal pb-2">
                   Price
                 </p>
                 <div className="relative">
                   <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-[#4c809a]">₹</span>
                   <input
-                    className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0d171b] focus:outline-0 focus:ring-0 border border-[#cfdfe7] bg-slate-50 focus:border-[#4385a5] h-14 placeholder:text-[#4c809a] pl-8 p-[15px] text-base font-normal leading-normal"
+                    className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0d171b] dark:text-slate-100 focus:outline-0 focus:ring-0 border border-[#cfdfe7] dark:border-slate-600 bg-slate-50 dark:bg-slate-700 placeholder:text-[#4c809a] dark:placeholder:text-slate-500 focus:border-[#4385a5] h-14 placeholder:text-[#4c809a] pl-8 p-[15px] text-base font-normal leading-normal"
                     placeholder="0.00"
                     value={form.price}
                     onChange={handleChange}
@@ -205,12 +205,12 @@ function Create() {
               </label>
 
               <label className="flex flex-col min-w-40 flex-1">
-                <p className="text-[#0d171b] text-base font-medium leading-normal pb-2">
+                <p className="text-[#0d171b] dark:text-slate-200 text-base font-medium leading-normal pb-2">
                   Category
                 </p>
                 <div className="relative">
                   <select
-                    className="form-select appearance-none flex w-full min-w-0 flex-1 overflow-hidden rounded-lg text-[#0d171b] focus:outline-0 focus:ring-0 border border-[#cfdfe7] bg-slate-50 focus:border-[#4385a5] h-14 p-[15px] text-base font-normal leading-normal pr-10"
+                    className="form-select appearance-none flex w-full min-w-0 flex-1 overflow-hidden rounded-lg text-[#0d171b] dark:text-slate-100 focus:outline-0 focus:ring-0 border border-[#cfdfe7] dark:border-slate-600 bg-slate-50 dark:bg-slate-700 placeholder:text-[#4c809a] dark:placeholder:text-slate-500 focus:border-[#4385a5] h-14 p-[15px] text-base font-normal leading-normal pr-10"
                     value={form.category}
                     onChange={handleCategoryChange}
                     name="category"
@@ -232,12 +232,12 @@ function Create() {
               </label>
 
               <label className="flex flex-col min-w-40 flex-1">
-                <p className="text-[#0d171b] text-base font-medium leading-normal pb-2">
+                <p className="text-[#0d171b] dark:text-slate-200 text-base font-medium leading-normal pb-2">
                   Location
                 </p>
                 <div className="relative">
                   <input
-                    className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0d171b] focus:outline-0 focus:ring-0 border border-[#cfdfe7] bg-slate-50 focus:border-[#4385a5] h-14 placeholder:text-[#4c809a] p-[15px] text-base font-normal leading-normal pr-10"
+                    className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0d171b] dark:text-slate-100 focus:outline-0 focus:ring-0 border border-[#cfdfe7] dark:border-slate-600 bg-slate-50 dark:bg-slate-700 placeholder:text-[#4c809a] dark:placeholder:text-slate-500 focus:border-[#4385a5] h-14 placeholder:text-[#4c809a] p-[15px] text-base font-normal leading-normal pr-10"
                     placeholder="e.g., Mumbai"
                     value={form.location}
                     name="location"

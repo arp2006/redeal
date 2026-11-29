@@ -37,12 +37,12 @@ export default function MessageInput({ chatId, onMessageSent }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="border-t border-slate-200 p-3 flex gap-2"
+      className="border-t border-slate-200 dark:border-slate-700 p-3 flex gap-2 bg-white dark:bg-slate-900"
     >
       <input
         value={text}
         onChange={(e) => setText(e.target.value)}
-        className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none"
+        className="flex-1 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 px-3 py-2 text-sm outline-none"
         placeholder="Type a message…"
       />
       <button

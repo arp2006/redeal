@@ -50,23 +50,23 @@ function Login() {
 
   return (
     <div className="mx-auto flex w-full max-w-md flex-1 items-center py-6 sm:py-10">
-      <div className="w-full rounded-xl border border-slate-200 bg-white p-2 shadow-sm sm:p-4">
+      <div className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2 shadow-sm sm:p-4">
                 <div className="flex flex-wrap justify-between gap-3 p-4">
-                  <p className="text-[#0d171b] text-4xl font-black leading-tight tracking-[-0.033em] w-full text-center">
+                  <p className="text-[#0d171b] dark:text-slate-100 text-4xl font-black leading-tight tracking-[-0.033em] w-full text-center">
                     Welcome Back
                   </p>
                 </div>
                 <div className="pb-3 flex justify-center">
-                  <p className="text-[#0d171b] text-sm font-bold leading-normal tracking-[0.015em]">Sign In</p>
+                  <p className="text-[#0d171b] dark:text-slate-200 text-sm font-bold leading-normal tracking-[0.015em]">Sign In</p>
                 </div>
                 <form onSubmit={handleSubmit} className="p-4 space-y-6">
                   <div className="flex flex-col gap-4">
                     <label className="flex flex-col min-w-40 flex-1">
-                      <p className="text-[#0d171b] text-base font-medium leading-normal pb-2">
+                      <p className="text-[#0d171b] dark:text-slate-200 text-base font-medium leading-normal pb-2">
                         Username / Email
                       </p>
                       <input
-                        className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0d171b] focus:outline-0 focus:ring-0 border border-[#cfdfe7] bg-slate-50 focus:border-[#cfdfe7] h-14 placeholder:text-[#4c809a] p-[15px] text-base font-normal leading-normal"
+                        className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0d171b] dark:text-slate-100 focus:outline-0 focus:ring-0 border border-[#cfdfe7] dark:border-slate-600 bg-slate-50 dark:bg-slate-700 focus:border-[#cfdfe7] h-14 placeholder:text-[#4c809a] dark:placeholder:text-slate-500 p-[15px] text-base font-normal leading-normal"
                         placeholder="Username / Email Address"
                         type="text"
                         name="email"
@@ -76,11 +76,11 @@ function Login() {
                       />
                     </label>
                     <label className="flex flex-col min-w-40 flex-1">
-                      <p className="text-[#0d171b] text-base font-medium leading-normal pb-2">
+                      <p className="text-[#0d171b] dark:text-slate-200 text-base font-medium leading-normal pb-2">
                         Password
                       </p>
                       <input
-                        className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0d171b] focus:outline-0 focus:ring-0 border border-[#cfdfe7] bg-slate-50 focus:border-[#cfdfe7] h-14 placeholder:text-[#4c809a] p-[15px] text-base font-normal leading-normal"
+                        className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0d171b] dark:text-slate-100 focus:outline-0 focus:ring-0 border border-[#cfdfe7] dark:border-slate-600 bg-slate-50 dark:bg-slate-700 focus:border-[#cfdfe7] h-14 placeholder:text-[#4c809a] dark:placeholder:text-slate-500 p-[15px] text-base font-normal leading-normal"
                         placeholder="Password"
                         type="password"
                         name="password"

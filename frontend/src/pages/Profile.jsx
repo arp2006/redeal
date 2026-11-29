@@ -58,11 +58,11 @@ function Profile() {
         <div className="flex w-full flex-col gap-6 md:flex-row md:justify-between md:items-center">
           <div className="flex gap-6 items-center">
             <div className="flex flex-col">
-              <h1 className="text-slate-900 text-2xl md:text-3xl font-bold">
+              <h1 className="text-slate-900 dark:text-slate-100 text-2xl md:text-3xl font-bold">
                 {profile.name}
               </h1>
-              <p className="text-slate-500">@{profile.username}</p>
-              <div className="flex items-center gap-2 mt-1 text-slate-400 text-sm">
+              <p className="text-slate-500 dark:text-slate-400">@{profile.username}</p>
+              <div className="flex items-center gap-2 mt-1 text-slate-400 dark:text-slate-500 text-sm">
                 <span className="material-symbols-outlined text-sm">
                   calendar_month
                 </span>
@@ -81,7 +81,7 @@ function Profile() {
             </button> */}
             { user?.id === Number(id) &&
             <button 
-              className="min-w-[140px] h-11 px-6 rounded-lg bg-white border border-slate-200 text-slate-700 font-bold cursor-pointer hover:bg-slate-50"
+              className="min-w-[140px] h-11 px-6 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 font-bold cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700"
               onClick={() => navigate('/settings/account')}
             >
               Manage Account
@@ -100,10 +100,10 @@ function Profile() {
         ].map(([value, icon, label]) => (
           <div
             key={label}
-            className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
+            className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-4 shadow-sm"
           >
-            <p className="text-slate-900 text-2xl font-bold">{value}</p>
-            <div className="flex items-center gap-2 text-slate-500">
+            <p className="text-slate-900 dark:text-slate-100 text-2xl font-bold">{value}</p>
+            <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400">
               <span className="material-symbols-outlined text-sm text-primary">
                 {icon}
               </span>
