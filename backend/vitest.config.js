@@ -6,6 +6,7 @@ export default defineConfig({
     clearMocks: true,
     env: {
       JWT_SECRET: "test-jwt-secret-for-ci",
+      RESEND_API_KEY: "re_test_dummy",
       NODE_ENV: "test",
     },
   },
