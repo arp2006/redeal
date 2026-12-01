@@ -29,3 +29,6 @@ dist-ssr
 *.sw?
 
 temp/
+
+test/
+test-results/
