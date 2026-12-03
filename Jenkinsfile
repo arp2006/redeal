@@ -14,7 +14,8 @@ pipeline{
             steps {
                 dir('backend') {
                     sh 'npm ci'
-                    sh 'npm test'
+                    sh 'mkdir -p test-results'
+                    sh 'npm run test:junit'
                 }
             }
         }
@@ -27,8 +28,27 @@ pipeline{
                 }
             }
         }
+        stage('Dependency Audit') {
+            steps {
+                dir('backend') {
+                    sh 'npm audit --audit-level=high'
+                }
+                dir('frontend') {
+                    sh 'npm audit --audit-level=high'
+                }
+            }
+        }
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t redeal:latest .'
+            }
+        }
+        
     }        
     post {
+        always {
+            junit 'backend/test-results/junit.xml'
+        }
         success {
             echo 'ReDeal pipeline completed successfully.'
         }
