@@ -45,7 +45,6 @@ pipeline{
                 sh 'docker build -t redeal:latest .'
             }
         }
-
     }        
     post {
         always {
