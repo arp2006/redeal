@@ -1,7 +1,7 @@
 pipeline{
     agent {
         docker {
-            image 'redeal-jenkins-agent:node20'
+            image 'arp2006/redeal-jenkins-agent:node20'
             args '-v /var/run/docker.sock:/var/run/docker.sock:ro --group-add=951'
         }
     }
