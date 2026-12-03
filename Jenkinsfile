@@ -2,6 +2,7 @@ pipeline{
     agent {
         docker {
             image 'node:20-bookworm'
+            args '-v var/run/docker.sock:/var/run/docker.sock:ro --group-add=951'
         }
     }
     options {
@@ -40,10 +41,11 @@ pipeline{
         }
         stage('Docker Build') {
             steps {
+                sh 'apt-get update && apt-get install -y docker.io'
                 sh 'docker build -t redeal:latest .'
             }
         }
-        
+
     }        
     post {
         always {
