@@ -1,7 +1,7 @@
 pipeline{
     agent {
         docker {
-            image 'node:20-bookworm'
+            image 'redeal-jenkins-agent:node20'
             args '-v /var/run/docker.sock:/var/run/docker.sock:ro --group-add=951'
         }
     }
@@ -41,8 +41,7 @@ pipeline{
         }
         stage('Docker Build') {
             steps {
-                sh 'apt-get update && apt-get install -y docker.io docker-compose-plugin'
-                sh 'docker compose build -t redeal:latest .'
+                sh 'docker compose build'
             }
         }
     }        
