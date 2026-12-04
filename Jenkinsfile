@@ -44,7 +44,7 @@ pipeline{
         }
         stage('Docker Build') {
             steps {
-                sh 'docker compose build'
+                sh 'docker build -t "arp2006/redeal-backend:$IMAGE_TAG" ./backend'
             }
         }
         stage('Docker Push') {
@@ -59,7 +59,7 @@ pipeline{
                     set +x
                     trap 'docker logout > /dev/null 2>&1 || true' EXIT
                     printf '%s' "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
-                    docker compose push
+                    docker push "arp2006/redeal-backend:$IMAGE_TAG"
                     docker tag "arp2006/redeal-backend:$IMAGE_TAG" arp2006/redeal-backend:latest
                     docker push arp2006/redeal-backend:latest
                    '''
