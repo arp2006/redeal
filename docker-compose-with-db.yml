@@ -1,0 +1,33 @@
+services:
+  db:
+    container_name: redeal-db
+    image: postgres:16-alpine
+    env_file:
+      - ./backend/.env
+    ports:
+      - "5433:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$PG_USER -d $$PG_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: always
+  backend:
+    image: arp2006/redeal-backend:${IMAGE_TAG:-latest}
+    container_name: redeal-backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./backend/.env
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: always
+volumes:
+  db-data:
