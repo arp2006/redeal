@@ -2,22 +2,21 @@ services:
   db:
     container_name: redeal-db
     image: postgres:16-alpine
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: 1472
-      POSTGRES_DB: redeal
+    env_file:
+      - ./backend/.env
     ports:
       - "5433:5432"
     volumes:
       - db-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d redeal"]
+      test: ["CMD-SHELL", "pg_isready -U $$PG_USER -d $$PG_PASS"]
       interval: 5s
       timeout: 5s
       retries: 5
       start_period: 30s
     restart: always
   backend:
+    image: arp2006/redeal-backend:${IMAGE_TAG:-latest}
     container_name: redeal-backend
     build:
       context: ./backend
@@ -26,8 +25,6 @@ services:
       - "3000:3000"
     env_file:
       - ./backend/.env
-    environment:
-      DATABASE_URL: postgresql://postgres:1472@db:5432/redeal
     depends_on:
       db:
         condition: service_healthy

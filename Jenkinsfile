@@ -10,6 +10,9 @@ pipeline{
         timeout(time: 10, unit: 'MINUTES')
         disableConcurrentBuilds()
     }
+    environment {
+        IMAGE_TAG = "${env.BUILD_NUMBER}"
+    }
     stages {
         stage('Backend Tests') {
             steps {
@@ -44,10 +47,35 @@ pipeline{
                 sh 'docker compose build'
             }
         }
+        stage('Docker Push') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'dockerhub-creds', 
+                    usernameVariable: 'DOCKERHUB_USERNAME', 
+                    passwordVariable: 'DOCKERHUB_TOKEN'
+                    )
+                ]) {
+                   sh '''
+                    set +x
+                    trap 'docker logout > /dev/null 2>&1 || true' EXIT
+                    printf '%s' "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+                    docker compose push
+                    docker tag "arp2006/redeal-backend:$IMAGE_TAG" arp2006/redeal-backend:latest
+                    docker push arp2006/redeal-backend:latest
+                   '''
+                }
+            }
+        }
     }        
     post {
         always {
-            junit 'backend/test-results/junit.xml'
+            script {
+                if (fileExists('backend/test-results/junit.xml')) {
+                    junit 'backend/test-results/junit.xml'
+                } else {
+                    echo 'JUnit report was not generated.'
+                }
+            }
         }
         success {
             echo 'ReDeal pipeline completed successfully.'
