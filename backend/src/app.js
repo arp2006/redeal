@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 
 import auth from "./middleware/auth.js";
+import db from "./config/db.js";
 
 import authRoutes from "./routes/auth.routes.js";
 import userRoutes from "./routes/user.routes.js";
@@ -19,6 +20,16 @@ app.use(cors({
   credentials: true
 }));
 app.use(express.json());
+
+app.get("/health", async (req, res) => {
+  try {
+    await db.query("SELECT 1");
+    res.status(200).json({ status: "ok" });
+  } catch {
+    res.status(503).json({ status: "error" });
+  }
+});
+
 app.use(auth);
 
 app.use("/api", authRoutes);
