@@ -67,6 +67,7 @@ pipeline{
             }
         }
         stage('Deploy') {
+            agent any
             steps {
                 sshagent(credentials: ['ubuntu-deploy-key']) {
                     sh '''
