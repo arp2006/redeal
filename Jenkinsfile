@@ -66,6 +66,21 @@ pipeline{
                 }
             }
         }
+        stage('Deploy') {
+            steps {
+                sshagent(credentials: ['ubuntu-deploy-key']) {
+                    sh '''
+                        set -e
+
+                        echo "Deploying build ${IMAGE_TAG} to Ubuntu..."
+
+                        ssh -o StrictHostKeyChecking=no \
+                            arp@192.168.122.21 \
+                            "/home/arp/redeal-deploy/deploy.sh ${IMAGE_TAG}"
+                    '''
+                }
+            }
+        }
     }        
     post {
         always {
