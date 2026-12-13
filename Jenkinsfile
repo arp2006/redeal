@@ -74,9 +74,7 @@ pipeline{
 
                         echo "Deploying build ${IMAGE_TAG} to Ubuntu..."
 
-                        ssh -o StrictHostKeyChecking=no \
-                            arp@192.168.122.21 \
-                            "/home/arp/redeal-deploy/deploy.sh ${IMAGE_TAG}"
+                        ssh -o BatchMode=yes arp@192.168.122.21 "/home/arp/redeal-deploy/deploy.sh ${IMAGE_TAG}"
                     '''
                 }
             }
